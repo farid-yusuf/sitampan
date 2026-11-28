@@ -1,1 +1,68 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#68182f">
+<title>SITAMPAN UM BUTON | TA 2027/2028</title>
+<style>
+:root{--m:#68182f;--d:#3f0d1d;--g:#d7b36a;--bg:#f5f3f1;--ink:#29242a;--muted:#77717a;--line:#e7e1e3}
+*{box-sizing:border-box}body{margin:0;font-family:Arial,sans-serif;background:var(--bg);color:var(--ink)}
+header{background:linear-gradient(115deg,var(--d),var(--m));color:white;padding:22px max(20px,calc((100% - 1080px)/2));display:flex;justify-content:space-between;align-items:center;gap:15px}
+.brand{font-size:23px;font-weight:800}.brand span{color:var(--g)}.brand small{display:block;font-size:10px;letter-spacing:1px;color:#ead9b8;margin-top:6px}
+.year{font-size:12px;border:1px solid #ffffff55;border-radius:20px;padding:9px 13px;white-space:nowrap}
+main{max-width:1080px;margin:35px auto;padding:0 18px 45px}.hero{text-align:center;margin:20px auto 28px;max-width:720px}
+.eyebrow{color:var(--m);font-size:11px;font-weight:bold;letter-spacing:2px}h1{font-size:clamp(26px,4vw,36px);color:var(--d);margin:10px 0}
+p{color:var(--muted);font-size:13px;line-height:1.65}.layout{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.card,.panel{background:white;border:1px solid var(--line);border-radius:14px;padding:26px;box-shadow:0 8px 28px #31101a0b}
+h2{color:var(--m);font-size:21px;margin:0 0 8px}.choice{display:grid;gap:12px;margin-top:20px}
+.choice button{display:flex;gap:14px;text-align:left;align-items:center;padding:16px;background:white;border:1px solid var(--line);border-radius:10px;cursor:pointer}
+.choice button:hover{border-color:var(--g);background:#fffdf8}.symbol{width:42px;height:42px;display:grid;place-items:center;background:#f5eaf0;color:var(--m);border-radius:9px;font-weight:bold}
+.choice strong{display:block;color:var(--d);font-size:14px;margin-bottom:5px}.choice small{color:var(--muted);font-size:12px;line-height:1.5}
+.notice{margin-top:17px;padding:13px 15px;background:#faf6ed;border-left:3px solid var(--g);border-radius:7px;font-size:12px;line-height:1.6;color:#65583e}
+.info{display:grid;gap:16px;margin-top:20px}.info div{font-size:13px;line-height:1.5}.info small{display:block;color:var(--muted);margin-top:3px}
+.panel{max-width:560px;margin:20px auto}.back{border:0;background:none;color:var(--m);font-weight:bold;cursor:pointer;padding:0;margin-bottom:20px}
+label{display:block;font-size:13px;font-weight:bold;margin:17px 0 7px}input,select{width:100%;padding:13px;border:1px solid #dcd5d8;border-radius:8px;font-size:14px;background:white}
+.primary{width:100%;padding:14px;margin-top:20px;background:var(--m);color:white;border:0;border-radius:8px;font-weight:bold;cursor:pointer}.primary:hover{background:var(--d)}
+.secondary{padding:10px 14px;background:white;border:1px solid var(--line);border-radius:8px;color:var(--m);cursor:pointer}
+.msg{font-size:13px;line-height:1.5;margin-top:13px;color:#a52b3c}.hidden{display:none!important}
+.admin-label{display:inline-block;background:#fbf5e8;color:#8c6b2d;padding:6px 10px;border-radius:20px;font-size:10px;font-weight:bold;letter-spacing:1px;margin-bottom:12px}
+footer{text-align:center;padding:24px;color:#817b80;font-size:11px;line-height:1.7}footer strong{color:var(--m)}
+@media(max-width:740px){header{padding:18px}.layout{grid-template-columns:1fr}.card,.panel{padding:21px}}
+</style></head>
+<body>
+<header><div class="brand">SITAMPAN <span>UM BUTON</span><small>SISTEM INFORMASI TES MASUK DAN PENILAIAN AKADEMIK</small></div><div class="year">TA 2027/2028</div></header>
+<main>
+<section id="homePage">
+<div class="hero"><div class="eyebrow">UNIVERSITAS MUHAMMADIYAH BUTON</div><h1>Selamat Datang di SITAMPAN</h1><p>Sistem Informasi Tes Masuk Perguruan Tinggi Universitas Muhammadiyah Buton Tahun Akademik 2027/2028.</p></div>
+<div class="layout">
+<div class="card"><h2>Mulai dari sini</h2><p>Silakan pilih akses sesuai kebutuhan Anda.</p>
+<div class="choice">
+<button onclick="showPage('participantPage')"><span class="symbol">P</span><span><strong>PORTAL PESERTA TES</strong><small>Masuk menggunakan Nomor Registrasi dan Nama Peserta.</small></span></button>
+<button onclick="showPage('adminPage')"><span class="symbol">A</span><span><strong>PORTAL ADMINISTRATOR</strong><small>Akses pengelolaan peserta, soal, pelaksanaan tes, hasil, dan laporan.</small></span></button>
+</div><div class="notice">Pastikan data pendaftaran benar. Jika mengalami kendala, hubungi Admin UPT ADMISI UM Buton.</div></div>
+<div class="card"><h2>Informasi Pelaksanaan</h2><div class="info">
+<div><b>1. Siapkan identitas pendaftaran</b><small>Noreg dan nama harus sesuai dengan data pendaftaran.</small></div>
+<div><b>2. Periksa pilihan program studi</b><small>Pastikan fakultas dan program studi sudah benar.</small></div>
+<div><b>3. Perhatikan batas waktu</b><small>Waktu tes berjalan sesuai durasi yang ditetapkan.</small></div>
+<div><b>4. Selesaikan tes</b><small>Ikuti petunjuk hingga hasil tes ditampilkan.</small></div>
+</div></div></div></section>
+<section id="participantPage" class="panel hidden"><button class="back" onclick="showPage('homePage')">← Kembali</button><h2>Identitas Peserta Tes</h2><p>Masukkan Noreg dan nama sesuai data pendaftaran. Nama ditulis dengan huruf kapital.</p>
+<form id="participantForm"><label for="noreg">Nomor Registrasi (Noreg)</label><input id="noreg" required autocomplete="off" placeholder="Masukkan nomor registrasi"><label for="participantName">Nama Lengkap Peserta</label><input id="participantName" required placeholder="Masukkan nama lengkap" style="text-transform:uppercase"><button class="primary">PERIKSA IDENTITAS</button></form><div id="participantMessage" class="msg"></div><div class="notice">Pemeriksaan kecocokan Noreg dan nama akan dihubungkan ke basis data peserta pada tahap integrasi Supabase.</div></section>
+<section id="studyPage" class="panel hidden"><button class="back" onclick="showPage('participantPage')">← Kembali</button><h2>Pilihan Fakultas dan Program Studi</h2><p>Periksa identitas, kemudian tentukan pilihan program studi sebelum melanjutkan tes.</p><div class="notice" id="identitySummary"></div>
+<label for="faculty">Fakultas</label><select id="faculty"><option value="">Pilih fakultas</option><option>Fakultas Keguruan dan Ilmu Pendidikan</option><option>Fakultas Ilmu Sosial dan Ilmu Politik</option><option>Fakultas Ekonomi dan Bisnis</option><option>Fakultas Agama Islam</option><option>Fakultas Pertanian</option><option>Fakultas Teknik</option><option>Fakultas Hukum</option></select>
+<label for="studyProgram">Program Studi</label><select id="studyProgram" disabled><option>Daftar prodi menunggu sinkronisasi data resmi</option></select><button class="primary" onclick="continueToExam()">LANJUT TES</button><div id="studyMessage" class="msg"></div><div class="notice">Daftar program studi akan disinkronkan dengan data resmi UM Buton. Pilihan ini belum disimpan sebagai data pendaftaran.</div></section>
+<section id="adminPage" class="panel hidden"><button class="back" onclick="showPage('homePage')">← Kembali</button><span class="admin-label">AKSES TERBATAS</span><h2>Portal Administrator</h2><p>Halaman pengelolaan data peserta dan pelaksanaan tes.</p><form id="adminForm"><label for="adminPin">PIN Administrator</label><input id="adminPin" type="password" inputmode="numeric" autocomplete="off" placeholder="Masukkan PIN administrator" required><button class="primary">MASUK KE ADMIN</button></form><div id="adminMessage" class="msg"></div><div class="notice">PIN harus diverifikasi secara aman melalui Supabase. Jangan menyimpan PIN rahasia di dalam kode HTML.</div></section>
+<section id="examPage" class="panel hidden"><h2>Persiapan Tes</h2><p id="examSummary"></p><div class="notice">Modul soal, penyimpanan jawaban, timer, penilaian, dan sertifikat akan diaktifkan setelah struktur data serta fungsi keamanan Supabase disiapkan.</div><button class="secondary" onclick="showPage('homePage')">Kembali ke halaman utama</button></section>
+</main>
+<footer><strong>SITAMPAN UM BUTON</strong><br>Universitas Muhammadiyah Buton · UPT ADMISI<br>Sistem Informasi Tes Masuk Tahun Akademik 2027/2028</footer>
+<script>
+const pageIds=['homePage','participantPage','studyPage','adminPage','examPage'];
+let participant={noreg:'',name:'',faculty:'',program:''};
+function showPage(id){pageIds.forEach(x=>document.getElementById(x).classList.toggle('hidden',x!==id));window.scrollTo({top:0,behavior:'smooth'});}
+document.getElementById('participantName').addEventListener('input',function(){let a=this.selectionStart,b=this.selectionEnd;this.value=this.value.toLocaleUpperCase('id-ID');this.setSelectionRange(a,b);});
+document.getElementById('participantForm').addEventListener('submit',function(e){e.preventDefault();participant.noreg=document.getElementById('noreg').value.trim();participant.name=document.getElementById('participantName').value.trim().toLocaleUpperCase('id-ID');document.getElementById('participantMessage').textContent='Formulir terisi. Verifikasi kecocokan Noreg dan nama akan diaktifkan setelah koneksi basis data tersedia.';document.getElementById('identitySummary').textContent='Noreg: '+participant.noreg+' | Nama: '+participant.name;showPage('studyPage');});
+document.getElementById('faculty').addEventListener('change',function(){participant.faculty=this.value;});
+function continueToExam(){const m=document.getElementById('studyMessage');if(!document.getElementById('faculty').value){m.textContent='Silakan pilih fakultas terlebih dahulu.';return;}m.textContent='Daftar program studi belum tersedia. Kita perlu memasukkan daftar prodi resmi dan menghubungkannya ke Supabase sebelum tes dapat dimulai.';}
+document.getElementById('adminForm').addEventListener('submit',function(e){e.preventDefault();document.getElementById('adminMessage').textContent='Validasi PIN administrator belum diaktifkan. PIN akan diverifikasi melalui Supabase, bukan di browser.';});
+</script></body></html>
 
