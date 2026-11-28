@@ -1,163 +1,320 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#68182f">
-<title>SITAMPAN UM BUTON | TA 2027/2028</title>
-<style>
-:root{--marun:#68182f;--marun-gelap:#3f0d1d;--emas:#d7b36a;--latar:#f6f3f4;--garis:#e8dfe3;--teks:#29242a}
-*{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:var(--latar);color:var(--teks)}
-header{background:linear-gradient(120deg,var(--marun-gelap),var(--marun));color:#fff;padding:22px max(20px,calc((100% - 1000px)/2));}
-.brand{font-size:23px;font-weight:800;letter-spacing:.3px}.brand span{color:var(--emas)}
-.subbrand{font-size:10px;letter-spacing:1.2px;color:#ead9b8;margin-top:6px}
-.tahun{font-size:12px;margin-top:9px;color:#fff}
-main{max-width:1000px;margin:38px auto;padding:0 18px 40px}
-.pengantar{text-align:center;margin:0 auto 25px;max-width:680px}
-.pengantar .label{font-size:11px;font-weight:bold;letter-spacing:2px;color:var(--marun)}
-h1{font-size:30px;color:var(--marun-gelap);margin:10px 0}
-p{font-size:13px;line-height:1.65;color:#706970}
-.kartu{background:#fff;border:1px solid var(--garis);border-radius:13px;padding:27px;max-width:520px;margin:0 auto;box-shadow:0 8px 25px #35101a0b}
-h2{font-size:21px;color:var(--marun);margin:0 0 8px}
-label{display:block;font-size:13px;font-weight:bold;margin:17px 0 7px}
-input,select{width:100%;padding:13px;border:1px solid #d9cfd4;border-radius:8px;background:#fff;font-size:14px;color:var(--teks)}
-input:focus,select:focus{outline:2px solid #d7b36a88;border-color:var(--emas)}
-.nama{text-transform:uppercase}
-.tombol{width:100%;padding:14px;border:0;border-radius:8px;background:var(--marun);color:#fff;font-size:13px;font-weight:bold;cursor:pointer;margin-top:20px}
-.tombol:hover{background:var(--marun-gelap)}
-.kembali{border:0;background:none;color:var(--marun);font-weight:bold;cursor:pointer;padding:0;margin-bottom:20px}
-.pesan{font-size:13px;line-height:1.5;margin-top:13px;color:#a52b3c}
-.info{background:#faf6ed;border-left:3px solid var(--emas);border-radius:6px;padding:12px 14px;margin-top:17px;font-size:12px;line-height:1.6;color:#65583e}
-.link-admin{display:block;text-align:center;margin:22px auto 0;color:#766c72;font-size:12px;text-decoration:underline;cursor:pointer;background:none;border:0}
-.hidden{display:none!important}
-footer{text-align:center;padding:22px;color:#817880;font-size:11px;line-height:1.7}
-footer strong{color:var(--marun)}
-@media(max-width:600px){header{padding:18px}.kartu{padding:21px}h1{font-size:25px}}
-</style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#641b2b">
+  <title>SITAMPAN UM BUTON 2027/2028</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --maroon:#641b2b; --maroon-dark:#42111d; --gold:#d7b56d;
+      --cream:#fbf8f1; --ink:#292329; --muted:#756d70; --line:#e9e0d8;
+      --white:#fff; --green:#176b45; --red:#a52b36;
+    }
+    *{box-sizing:border-box}
+    body{margin:0;font-family:Arial,Helvetica,sans-serif;background:linear-gradient(135deg,#f7f1e8,#fff 55%,#f4e9df);color:var(--ink);min-height:100vh}
+    header{background:linear-gradient(115deg,var(--maroon-dark),var(--maroon));color:#fff;padding:22px 18px;border-bottom:4px solid var(--gold)}
+    .head{max-width:1050px;margin:auto;display:flex;align-items:center;gap:16px}
+    .mark{width:58px;height:58px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-weight:800;font-size:18px;flex:none}
+    header h1{font-size:21px;letter-spacing:1px;margin:0 0 5px}
+    header p{margin:0;color:#f2e5cf;font-size:13px;line-height:1.5}
+    main{max-width:1050px;margin:28px auto;padding:0 16px 40px}
+    .intro{text-align:center;margin:0 auto 24px;max-width:720px}
+    .intro h2{color:var(--maroon);margin:0 0 8px;font-size:25px}
+    .intro p{margin:0;color:var(--muted);line-height:1.6;font-size:14px}
+    .layout{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(260px,.8fr);gap:20px;align-items:start}
+    .card{background:var(--white);border:1px solid var(--line);border-radius:16px;padding:24px;box-shadow:0 10px 28px rgba(65,25,35,.07)}
+    .card h3{margin:0 0 7px;color:var(--maroon);font-size:18px}
+    .sub{font-size:13px;color:var(--muted);line-height:1.55;margin:0 0 20px}
+    label{display:block;font-size:13px;font-weight:700;margin:15px 0 7px;color:#463b3e}
+    input,select{width:100%;padding:13px 14px;border:1px solid #d9cfd0;border-radius:9px;font-size:15px;background:#fff;color:var(--ink);outline:none}
+    input:focus,select:focus{border-color:var(--maroon);box-shadow:0 0 0 3px rgba(100,27,43,.09)}
+    button{border:0;border-radius:9px;padding:13px 18px;font-size:14px;font-weight:700;cursor:pointer}
+    button:disabled{opacity:.55;cursor:wait}
+    .primary{width:100%;margin-top:20px;background:var(--maroon);color:#fff}
+    .primary:hover{background:var(--maroon-dark)}
+    .secondary{background:#f3ebdf;color:var(--maroon);border:1px solid #e5d5b9}
+    .status{display:none;padding:12px 14px;border-radius:9px;margin-top:15px;font-size:13px;line-height:1.5}
+    .status.show{display:block}.status.error{background:#fff0f0;color:var(--red);border:1px solid #f0caca}
+    .status.success{background:#edf8f1;color:var(--green);border:1px solid #cbe8d5}
+    .status.info{background:#f8f3e9;color:#6f531d;border:1px solid #ead9b4}
+    .step{display:none;margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
+    .step.active{display:block}
+    .pill{display:inline-block;background:#f5ecdf;color:#76521b;border-radius:20px;padding:6px 10px;font-size:11px;font-weight:700;margin-bottom:12px}
+    .side{background:linear-gradient(155deg,#fff,#fbf5e9)}
+    .side h3{margin-bottom:13px}
+    .side ul{padding-left:18px;margin:0;color:#5e5558;font-size:13px;line-height:1.8}
+    .notice{font-size:12px;line-height:1.6;color:#766d70;margin-top:18px;padding-top:14px;border-top:1px solid var(--line)}
+    .admin{margin-top:18px}
+    .admin button{width:100%}
+    .footer{text-align:center;color:#877d80;font-size:11px;margin-top:24px;line-height:1.6}
+    .hidden{display:none!important}
+    @media(max-width:760px){.layout{grid-template-columns:1fr}.card{padding:20px}.intro h2{font-size:22px}header h1{font-size:18px}}
+  </style>
 </head>
 <body>
 <header>
-  <div class="brand">SITAMPAN <span>UM BUTON</span></div>
-  <div class="subbrand">SISTEM INFORMASI TES MASUK DAN PENILAIAN AKADEMIK</div>
-  <div class="tahun">TAHUN AKADEMIK 2027/2028</div>
+  <div class="head">
+    <div class="mark">UM</div>
+    <div>
+      <h1>SITAMPAN UM BUTON</h1>
+      <p>Sistem Informasi Tes Masuk dan Penilaian Akademik<br>TAHUN AKADEMIK 2027/2028</p>
+    </div>
+  </div>
 </header>
 
 <main>
-  <section class="pengantar">
-    <div class="label">UNIVERSITAS MUHAMMADIYAH BUTON</div>
-    <h1>Portal Tes Masuk Mahasiswa Baru</h1>
-    <p>Silakan masuk menggunakan Nomor Registrasi dan Nama Lengkap sesuai data pendaftaran Anda.</p>
+  <section class="intro">
+    <h2>Seleksi Masuk Mahasiswa Baru</h2>
+    <p>Selamat datang di portal tes masuk Universitas Muhammadiyah Buton. Silakan masukkan nomor registrasi dan nama lengkap sesuai identitas pendaftaran.</p>
   </section>
 
-  <section id="loginPeserta" class="kartu">
-    <h2>Login Peserta</h2>
-    <p>Masukkan identitas pendaftaran dengan benar. Nama lengkap harus menggunakan HURUF KAPITAL.</p>
-    <form id="formLogin">
-      <label for="noreg">Nomor Registrasi (Noreg)</label>
-      <input id="noreg" name="noreg" type="text" required autocomplete="off" placeholder="Masukkan Nomor Registrasi">
-      <label for="namaPeserta">Nama Lengkap Peserta</label>
-      <input id="namaPeserta" name="namaPeserta" class="nama" type="text" required autocomplete="name" placeholder="NAMA LENGKAP SESUAI PENDAFTARAN">
-      <button class="tombol" type="submit">LOGIN / LANJUTKAN</button>
-    </form>
-    <div id="pesanLogin" class="pesan" role="alert"></div>
-    <div class="info">Login hanya dapat dilanjutkan apabila Noreg dan Nama Lengkap cocok dengan data peserta yang terdaftar. Pemeriksaan kecocokan akan menggunakan data peserta di Supabase.</div>
-    <button class="link-admin" type="button" onclick="bukaAdmin()">Akses Admin UPT ADMISI</button>
-  </section>
+  <div class="layout">
+    <section class="card">
+      <div id="loginPanel">
+        <span class="pill">AREA PESERTA</span>
+        <h3>Identifikasi Peserta</h3>
+        <p class="sub">Masukkan nomor registrasi dan nama lengkap. Peserta yang sudah dinyatakan lulus tidak dapat mengulang tes.</p>
+        <form id="loginForm">
+          <label for="noreg">Nomor Registrasi</label>
+          <input id="noreg" name="noreg" type="text" maxlength="40" placeholder="Contoh: 2027XXXXXXXX" autocomplete="off" required>
+          <label for="nama">Nama Lengkap</label>
+          <input id="nama" name="nama" type="text" maxlength="120" placeholder="Masukkan nama lengkap" autocomplete="name" required>
+          <button id="loginBtn" class="primary" type="submit">LANJUTKAN</button>
+        </form>
+        <div id="loginStatus" class="status" role="status" aria-live="polite"></div>
+      </div>
 
-  <section id="pilihanProdi" class="kartu hidden">
-    <button class="kembali" type="button" onclick="kembaliLogin()">← Kembali ke Login</button>
-    <h2>Pilihan Fakultas dan Program Studi</h2>
-    <p>Silakan pilih fakultas dan program studi yang tersedia untuk Anda.</p>
-    <div class="info" id="ringkasanPeserta"></div>
-    <form id="formPilihan">
-      <label for="fakultas">Fakultas</label>
-      <select id="fakultas" required>
-        <option value="">Pilih Fakultas</option>
-        <option value="FKIP">Fakultas Keguruan dan Ilmu Pendidikan</option>
-        <option value="FISIP">Fakultas Ilmu Sosial dan Ilmu Politik</option>
-        <option value="FEB">Fakultas Ekonomi dan Bisnis</option>
-        <option value="FAI">Fakultas Agama Islam</option>
-        <option value="FAPERTA">Fakultas Pertanian</option>
-        <option value="FAKULTAS TEKNIK">Fakultas Teknik</option>
-        <option value="FAKULTAS HUKUM">Fakultas Hukum</option>
-      </select>
-      <label for="prodi">Program Studi</label>
-      <select id="prodi" required disabled>
-        <option value="">Pilih fakultas terlebih dahulu</option>
-      </select>
-      <button class="tombol" type="submit">LANJUT KE TES MASUK</button>
-    </form>
-    <div id="pesanPilihan" class="pesan" role="alert"></div>
-  </section>
+      <div id="programPanel" class="step">
+        <span class="pill">TAHAP BERIKUTNYA</span>
+        <h3>Pilih Fakultas dan Program Studi</h3>
+        <p class="sub">Pastikan pilihan program studi sudah benar sebelum melanjutkan.</p>
+        <label for="fakultas">Fakultas</label>
+        <select id="fakultas"><option value="">Memuat fakultas...</option></select>
+        <label for="prodi">Program Studi</label>
+        <select id="prodi" disabled><option value="">Pilih fakultas terlebih dahulu</option></select>
+        <button id="saveProgramBtn" class="primary" type="button">SIMPAN PILIHAN</button>
+        <div id="programStatus" class="status" role="status" aria-live="polite"></div>
+      </div>
 
-  <section id="admin" class="kartu hidden">
-    <button class="kembali" type="button" onclick="kembaliLogin()">← Kembali</button>
-    <h2>Akses Admin UPT ADMISI</h2>
-    <p>Masukkan PIN administrator untuk membuka halaman pengelolaan.</p>
-    <form id="formAdmin">
-      <label for="pinAdmin">PIN Admin</label>
-      <input id="pinAdmin" type="password" inputmode="numeric" autocomplete="off" required placeholder="Masukkan PIN Admin">
-      <button class="tombol" type="submit">MASUK</button>
-    </form>
-    <div id="pesanAdmin" class="pesan" role="alert"></div>
-    <div class="info">PIN akan diverifikasi secara aman melalui Supabase. PIN tidak ditanam di dalam file HTML.</div>
-  </section>
+      <div id="readyPanel" class="step">
+        <span class="pill">IDENTITAS TERSIMPAN</span>
+        <h3>Data Peserta Berhasil Disiapkan</h3>
+        <p class="sub" id="readyText">Identitas dan pilihan program studi telah tersimpan.</p>
+        <div class="status info show">Ruang tes akan ditampilkan setelah Admin UPT ADMISI membuka pelaksanaan tes dan mengaktifkan tahap ujian.</div>
+      </div>
+    </section>
+
+    <aside class="card side">
+      <h3>Informasi Peserta</h3>
+      <ul>
+        <li>Gunakan nomor registrasi yang benar.</li>
+        <li>Masukkan nama lengkap sesuai identitas pendaftaran.</li>
+        <li>Periksa kembali fakultas dan program studi pilihan.</li>
+        <li>Pastikan perangkat dan jaringan internet dalam kondisi baik saat tes berlangsung.</li>
+      </ul>
+      <p class="notice">Apabila mengalami kendala data atau akses, silakan menghubungi Admin UPT ADMISI Universitas Muhammadiyah Buton.</p>
+      <div class="admin">
+        <button class="secondary" type="button" id="adminInfoBtn">AREA ADMIN</button>
+        <div id="adminInfo" class="status info">Area Admin belum diaktifkan pada tahap ini. Pengaturan PIN dan dashboard Admin akan disambungkan pada tahap pengembangan berikutnya.</div>
+      </div>
+    </aside>
+  </div>
+
+  <div class="footer">UPT ADMISI UNIVERSITAS MUHAMMADIYAH BUTON<br>SITAMPAN UM BUTON · 2027/2028</div>
 </main>
 
-<footer><strong>SITAMPAN UM BUTON</strong><br>UPT ADMISI · Universitas Muhammadiyah Buton<br>Tahun Akademik 2027/2028</footer>
-
 <script>
-const programStudi={
-  "FKIP":["Pendidikan Guru Sekolah Dasar","Pendidikan Jasmani","Pendidikan Biologi","Pendidikan Bahasa dan Sastra Indonesia","Pendidikan Matematika","Pendidikan Bahasa Inggris"],
-  "FISIP":["Ilmu Pemerintahan","Ilmu Komunikasi"],
-  "FEB":["Manajemen","Akuntansi"],
-  "FAI":["Pendidikan Agama Islam"],
-  "FAPERTA":["Agribisnis"],
-  "FAKULTAS TEKNIK":["Teknik Sipil","Teknik Informatika"],
-  "FAKULTAS HUKUM":["Ilmu Hukum"]
-};
-let pesertaAktif=null;
-function tampilkan(id){
-  ["loginPeserta","pilihanProdi","admin"].forEach(x=>document.getElementById(x).classList.toggle("hidden",x!==id));
-  window.scrollTo({top:0,behavior:"smooth"});
-}
-function kembaliLogin(){tampilkan("loginPeserta");}
-function bukaAdmin(){tampilkan("admin");}
-document.getElementById("namaPeserta").addEventListener("input",function(){
-  const awal=this.selectionStart,akhir=this.selectionEnd;
-  this.value=this.value.toLocaleUpperCase("id-ID");
-  this.setSelectionRange(awal,akhir);
-});
-document.getElementById("formLogin").addEventListener("submit",function(e){
-  e.preventDefault();
-  const noreg=document.getElementById("noreg").value.trim();
-  const nama=document.getElementById("namaPeserta").value.trim().toLocaleUpperCase("id-ID");
-  if(!noreg||!nama){document.getElementById("pesanLogin").textContent="Noreg dan Nama Lengkap wajib diisi.";return;}
-  pesertaAktif={noreg,nama};
-  document.getElementById("pesanLogin").textContent="";
-  document.getElementById("ringkasanPeserta").textContent="Noreg: "+noreg+" | Nama: "+nama;
-  tampilkan("pilihanProdi");
-});
-document.getElementById("fakultas").addEventListener("change",function(){
-  const prodi=document.getElementById("prodi");
-  prodi.innerHTML='<option value="">Pilih Program Studi</option>';
-  (programStudi[this.value]||[]).forEach(n=>{
-    const o=document.createElement("option");o.value=n;o.textContent=n;prodi.appendChild(o);
+  // Konfigurasi koneksi Supabase SITAMPAN UM BUTON
+  const SUPABASE_URL = 'https://nbhibcrazffcbaiuefar.supabase.co';
+  const SUPABASE_PUBLISHABLE_KEY = 'sb_publishable_0_qYySf1pSehNo34qbpKkQ_4n9_EA0q';
+
+  const client = window.supabase.createClient(SUPABASE_URL, SUPABASE_PUBLISHABLE_KEY);
+  let participant = null;
+  let programRows = [];
+
+  const $ = (id) => document.getElementById(id);
+
+  function showStatus(id, message, type='info') {
+    const el = $(id);
+    el.textContent = message;
+    el.className = 'status show ' + type;
+  }
+
+  function hideStatus(id) {
+    $(id).className = 'status';
+    $(id).textContent = '';
+  }
+
+  function rpcObject(data) {
+    if (Array.isArray(data)) return data[0] || {};
+    return data || {};
+  }
+
+  function readError(error) {
+    const msg = (error && (error.message || error.details || error.hint)) || 'Terjadi kesalahan yang belum diketahui.';
+    if (/already passed|passed|lulus/i.test(msg)) return 'Nomor registrasi ini sudah dinyatakan LULUS. Peserta tidak dapat mengulang tes.';
+    if (/name|nama|does not match|mismatch/i.test(msg)) return 'Nama tidak sesuai dengan data yang tersimpan untuk nomor registrasi tersebut. Periksa kembali penulisan nama.';
+    return msg;
+  }
+
+  $('noreg').addEventListener('input', e => {
+    e.target.value = e.target.value.toUpperCase().replace(/\s+/g, '');
   });
-  prodi.disabled=!this.value;
-});
-document.getElementById("formPilihan").addEventListener("submit",function(e){
-  e.preventDefault();
-  const fakultas=document.getElementById("fakultas").value;
-  const prodi=document.getElementById("prodi").value;
-  if(!fakultas||!prodi){document.getElementById("pesanPilihan").textContent="Silakan pilih Fakultas dan Program Studi.";return;}
-  document.getElementById("pesanPilihan").textContent="Pilihan tercatat pada sesi tampilan. Tahap masuk ke soal tes akan diaktifkan setelah verifikasi peserta dan penyimpanan data terhubung ke Supabase.";
-});
-document.getElementById("formAdmin").addEventListener("submit",function(e){
-  e.preventDefault();
-  document.getElementById("pesanAdmin").textContent="Verifikasi PIN Admin belum dihubungkan ke Supabase. PIN tidak dapat diperiksa hanya dari halaman ini.";
-});
+  $('nama').addEventListener('input', e => {
+    e.target.value = e.target.value.toUpperCase().replace(/\s{2,}/g, ' ');
+  });
+
+  $('loginForm').addEventListener('submit', async (event) => {
+    event.preventDefault();
+    hideStatus('loginStatus');
+
+    const registrationNumber = $('noreg').value.trim().toUpperCase();
+    const fullName = $('nama').value.trim().replace(/\s+/g, ' ').toUpperCase();
+
+    if (!registrationNumber || !fullName) {
+      showStatus('loginStatus', 'Nomor registrasi dan nama lengkap wajib diisi.', 'error');
+      return;
+    }
+
+    const btn = $('loginBtn');
+    btn.disabled = true;
+    btn.textContent = 'MEMERIKSA DATA...';
+
+    try {
+      const { data, error } = await client.rpc('sitampan_register', {
+        p_registration_number: registrationNumber,
+        p_full_name: fullName
+      });
+      if (error) throw error;
+
+      const result = rpcObject(data);
+      if (result.success === false) throw new Error(result.message || 'Identitas peserta tidak dapat diproses.');
+      if (!result.participant_id && !result.id) {
+        throw new Error(result.message || 'Respons pendaftaran belum sesuai. Periksa fungsi sitampan_register di Supabase.');
+      }
+
+      participant = {
+        id: result.participant_id || result.id,
+        access_token: result.access_token,
+        registration_number: result.registration_number || registrationNumber,
+        full_name: result.full_name || fullName,
+        active_session_id: result.active_session_id || null
+      };
+
+      $('loginPanel').classList.add('hidden');
+      $('programPanel').classList.add('active');
+      showStatus('programStatus', 'Identitas peserta berhasil diverifikasi. Silakan pilih fakultas dan program studi.', 'success');
+      await loadPrograms();
+    } catch (error) {
+      showStatus('loginStatus', readError(error), 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'LANJUTKAN';
+    }
+  });
+
+  async function loadPrograms() {
+    $('fakultas').innerHTML = '<option value="">Memuat fakultas...</option>';
+    $('prodi').innerHTML = '<option value="">Pilih fakultas terlebih dahulu</option>';
+    $('prodi').disabled = true;
+
+    const { data, error } = await client.rpc('sitampan_list_programs');
+    if (error) {
+      showStatus('programStatus', 'Data fakultas/program studi belum dapat dimuat: ' + readError(error), 'error');
+      return;
+    }
+
+    programRows = Array.isArray(data) ? data : [];
+    const faculties = new Map();
+    programRows.forEach(row => {
+      if (row.faculty_id !== undefined && row.faculty_name) {
+        faculties.set(String(row.faculty_id), {
+          id: row.faculty_id,
+          name: row.faculty_name,
+          code: row.faculty_code || ''
+        });
+      }
+    });
+
+    $('fakultas').innerHTML = '<option value="">-- Pilih Fakultas --</option>';
+    [...faculties.values()].forEach(f => {
+      const option = document.createElement('option');
+      option.value = f.id;
+      option.textContent = f.name;
+      $('fakultas').appendChild(option);
+    });
+
+    if (faculties.size === 0) {
+      showStatus('programStatus', 'Belum ada data program studi aktif. Periksa tabel faculties dan study_programs di Supabase.', 'error');
+    }
+  }
+
+  $('fakultas').addEventListener('change', () => {
+    const facultyId = $('fakultas').value;
+    $('prodi').innerHTML = '<option value="">-- Pilih Program Studi --</option>';
+    const rows = programRows.filter(row => String(row.faculty_id) === String(facultyId));
+    rows.forEach(row => {
+      const option = document.createElement('option');
+      option.value = row.program_id;
+      option.textContent = row.program_name;
+      $('prodi').appendChild(option);
+    });
+    $('prodi').disabled = !facultyId || rows.length === 0;
+    if (facultyId && rows.length === 0) {
+      showStatus('programStatus', 'Belum ada program studi aktif pada fakultas ini.', 'error');
+    } else {
+      hideStatus('programStatus');
+    }
+  });
+
+  $('saveProgramBtn').addEventListener('click', async () => {
+    hideStatus('programStatus');
+    const facultyId = $('fakultas').value;
+    const programId = $('prodi').value;
+
+    if (!facultyId || !programId) {
+      showStatus('programStatus', 'Silakan pilih fakultas dan program studi terlebih dahulu.', 'error');
+      return;
+    }
+    if (!participant || !participant.access_token) {
+      showStatus('programStatus', 'Sesi identitas peserta tidak ditemukan. Silakan muat ulang halaman dan ulangi proses.', 'error');
+      return;
+    }
+
+    const btn = $('saveProgramBtn');
+    btn.disabled = true;
+    btn.textContent = 'MENYIMPAN...';
+
+    try {
+      const { data, error } = await client.rpc('sitampan_select_program', {
+        p_participant_id: participant.id,
+        p_access_token: participant.access_token,
+        p_faculty_id: Number(facultyId),
+        p_program_id: Number(programId)
+      });
+      if (error) throw error;
+
+      const result = rpcObject(data);
+      if (result.success === false) throw new Error(result.message || 'Pilihan program studi tidak dapat disimpan.');
+
+      const facultyName = $('fakultas').selectedOptions[0].textContent;
+      const programName = $('prodi').selectedOptions[0].textContent;
+      $('readyText').textContent = `Peserta: ${participant.full_name} · Noreg: ${participant.registration_number} · Fakultas: ${facultyName} · Program Studi: ${programName}. Data identitas dan pilihan program studi telah tersimpan.`;
+      $('programPanel').classList.remove('active');
+      $('readyPanel').classList.add('active');
+    } catch (error) {
+      showStatus('programStatus', readError(error), 'error');
+    } finally {
+      btn.disabled = false;
+      btn.textContent = 'SIMPAN PILIHAN';
+    }
+  });
+
+  $('adminInfoBtn').addEventListener('click', () => {
+    $('adminInfo').classList.toggle('show');
+  });
 </script>
 </body>
 </html>
